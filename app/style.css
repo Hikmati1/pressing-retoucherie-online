@@ -1,0 +1,54 @@
+@import "tailwindcss/theme";
+@import "tailwindcss/utilities";
+
+/* Taille de base du texte — le bouton de réglage global */
+html {
+  font-size: 17.5px;
+}
+
+/* T190 — identité visuelle « atelier » (site public uniquement : la classe
+   est posée sur <main> dans page.tsx, l'admin ne l'a pas et reste intact). */
+
+/* 1) Titres : Fraunces (variable --police-titres posée par next/font sur
+      <html>) branchée sur la palette font-serif de Tailwind, avec repli
+      Georgia si la variable n'est pas là (avant hydratation, vieux navigateurs). */
+.police-atelier {
+  --font-serif: var(--police-titres, Georgia), "Times New Roman", serif;
+}
+
+/* 2) Fond « tissu » : un très léger grain de points évoquant la toile
+      d'atelier — visible seulement de près, ne gêne pas la lecture. */
+.fond-atelier {
+  background-image: radial-gradient(rgba(15, 61, 46, 0.045) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+
+/* Finitions visuelles — sans modifier les couleurs ni les contenus du site. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+.police-atelier img {
+  max-width: 100%;
+}
+
+.police-atelier a:focus-visible,
+.police-atelier button:focus-visible,
+.police-atelier input:focus-visible {
+  outline: 3px solid #C9A24B;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .police-atelier *,
+  .police-atelier *::before,
+  .police-atelier *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,266 @@
+/* Refonte visuelle de l'espace commerçant — styles uniquement, logique métier inchangée. */
+/* T153 : refonte fournie par le designer (ZIP « refonte-visuelle »), portée sur la version
+   T152 : le CSS ci-dessous est celui du designer intégral ; les corrections déjà validées
+   par Hikmati (T146 finitions, T147 en-tête collant, T148 menu 42px, T149 logo resserré)
+   sont ré-appliquées en fin de fichier — elles restent donc actives par-dessus la refonte. */
+.shell {
+  --forest: #103d2e;
+  --forest-deep: #09291f;
+  --gold: #c9a24b;
+  --cream: #f7f5ef;
+  background: var(--cream);
+  color: #24352d;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+/* Navigation latérale */
+.shell :global(aside) {
+  background: linear-gradient(165deg, #09291f 0%, #103d2e 58%, #174d39 100%);
+  box-shadow: 10px 0 35px rgba(10, 35, 26, .08);
+  border-right: 1px solid rgba(201, 162, 75, .2);
+}
+.shell :global(aside > div:first-child) {
+  padding-top: 28px;
+  padding-bottom: 24px;
+  border-bottom-color: rgba(255,255,255,.12);
+}
+.shell :global(aside nav) {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 20px 14px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201,162,75,.55) transparent;
+}
+.shell :global(aside nav button) {
+  min-height: 46px;
+  border-radius: 12px;
+  padding: 10px 13px;
+  font-size: 13px;
+  letter-spacing: .01em;
+  transition: background .18s ease, transform .18s ease, color .18s ease;
+}
+.shell :global(aside nav button:hover) { transform: translateX(2px); }
+.shell :global(aside nav button[class*="bg-[#C9A24B]"]) {
+  background: linear-gradient(110deg, #d9b765, #c9a24b);
+  color: #102f24;
+  box-shadow: 0 7px 18px rgba(201,162,75,.18);
+}
+.shell :global(aside > div:last-child) {
+  flex: 0 0 auto;
+  padding: 12px 14px max(18px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(9,41,31,0), rgba(9,41,31,.22));
+}
+.shell :global(aside > div:last-child button),
+.shell :global(aside > div:last-child a) { border-radius: 11px; min-height: 42px; }
+
+/* Bandeau principal */
+.shell :global(header) {
+  background: linear-gradient(105deg, #09291f 0%, #103d2e 60%, #1a5940 100%);
+  min-height: 92px;
+  padding: 18px 30px;
+  box-shadow: 0 5px 22px rgba(9,41,31,.13);
+  border-bottom: 1px solid rgba(201,162,75,.25);
+}
+.shell :global(header h1) { letter-spacing: -.035em; }
+.shell :global(header input) {
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: 0 5px 16px rgba(0,0,0,.12);
+  min-height: 44px;
+}
+.shell :global(header button) { transition: transform .18s ease, background .18s ease; }
+.shell :global(header button:hover) { transform: translateY(-1px); }
+.shell :global(.max-w-\[1400px\]) { padding-top: 27px; padding-bottom: 44px; }
+
+/* Cartes et surfaces communes à toutes les rubriques */
+.shell :global(.bg-white.rounded-2xl),
+.shell :global(.bg-white.rounded-xl) {
+  border-color: #e8e2d5;
+  box-shadow: 0 5px 18px rgba(35,48,39,.045);
+}
+.shell :global(li.bg-white.rounded-2xl) {
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.shell :global(li.bg-white.rounded-2xl:hover) {
+  border-color: rgba(201,162,75,.55);
+  box-shadow: 0 9px 24px rgba(35,48,39,.075);
+}
+.shell :global(button) { -webkit-tap-highlight-color: transparent; }
+.shell :global(button:focus-visible),
+.shell :global(a:focus-visible),
+.shell :global(input:focus-visible),
+.shell :global(select:focus-visible),
+.shell :global(textarea:focus-visible) {
+  outline: 3px solid rgba(201,162,75,.55);
+  outline-offset: 2px;
+}
+.shell :global(input:not([type="checkbox"])),
+.shell :global(select),
+.shell :global(textarea) {
+  border-color: #e2ddcf;
+  border-radius: 10px;
+}
+.shell :global(input:not([type="checkbox"]):focus),
+.shell :global(select:focus),
+.shell :global(textarea:focus) {
+  border-color: #c9a24b;
+  box-shadow: 0 0 0 3px rgba(201,162,75,.13);
+}
+.shell :global(.sticky.top-0) {
+  background: rgba(247,245,239,.96);
+  border-bottom: 1px solid #e8e2d5;
+  backdrop-filter: blur(12px);
+}
+
+/* T158 : cartes clients compactes (retours designer) — padding resserré, la carte gagne en densité */
+.shell :global(li[id^="client-"]) {
+  padding: 12px;
+  border-radius: 17px;
+  box-shadow: 0 5px 18px rgba(35,48,39,.05);
+}
+.shell :global(li[id^="client-"] > div:first-child) { gap: 10px; }
+.shell :global(li[id^="client-"] a[href^="tel:"]) { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.shell :global(li[id^="client-"] button) { touch-action: manipulation; }
+
+/* Boutons d'action : cohérence des rayons, hauteurs et retours visuels */
+.shell :global(button[class*="rounded-xl"]),
+.shell :global(button[class*="rounded-lg"]) { transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+.shell :global(button[class*="rounded-xl"]:active),
+.shell :global(button[class*="rounded-lg"]:active) { transform: translateY(1px); }
+.shell :global(button:disabled) { cursor: not-allowed; transform: none !important; }
+
+/* Listes de commandes, paiements et fidélité */
+.shell :global(ul.list-none > li) { min-width: 0; }
+.shell :global(ul.grid > li) { min-width: 0; }
+.shell :global(.overflow-x-auto) { scrollbar-width: thin; scrollbar-color: #c9a24b transparent; }
+
+@media (min-width: 1024px) {
+  .shell :global(aside) { width: 264px; }
+  .shell :global(.lg\:ml-64) { margin-left: 264px; }
+}
+@media (max-width: 1023px) {
+  .shell :global(.max-w-\[1400px\]) { padding-top: 18px; padding-bottom: 30px; }
+  .shell :global(nav.flex.gap-2.mb-4) { scrollbar-width: thin; scrollbar-color: #c9a24b transparent; }
+  .shell :global(.bg-gradient-to-r.from-\[\#0B3226\].to-\[\#17573F\]) {
+    background: linear-gradient(110deg, #09291f, #174d39);
+    border-bottom: 1px solid rgba(201,162,75,.28);
+  }
+}
+@media (max-width: 640px) {
+  .shell :global(.max-w-\[1400px\]) { padding-left: 12px; padding-right: 12px; }
+  .shell :global(li[id^="client-"]) { padding: 10px; }
+  .shell :global(button) { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell :global(*), .shell :global(*::before), .shell :global(*::after) {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* Corrections portées du site actuel (validées par Hikmati) — appliquées APRÈS la refonte
+   pour rester actives : mêmes sélecteurs, la dernière règle gagne dans la cascade. */
+/* T147 : en-tête collant — sélecteur « header » simple (l'en-tête garde la classe « hidden »
+   dans le DOM : mobile display:none → sans effet ; ordinateur il reste collé en haut).
+   z-index 25 < 40/50 des menus → les menus restent au-dessus. */
+.shell :global(header) {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+}
+/* T146 : contenu élargi à 1560px sur grand écran */
+.shell :global(.max-w-\[1400px\]) {
+  max-width: 1560px;
+}
+/* T146 : cartes du tableau de bord plus aérées (4 stats) — T203 : plus compactes (demande Hikmati) */
+.shell :global(.grid.grid-cols-2.lg\:grid-cols-4) {
+  gap: 10px;
+}
+.shell :global(.grid.grid-cols-2.lg\:grid-cols-4 > div) {
+  min-height: 78px;
+  padding: 12px;
+  border-radius: 15px;
+}
+@media (max-width: 767px) {
+  .shell :global(.grid.grid-cols-2.lg\:grid-cols-4) { gap: 8px; }
+  .shell :global(.grid.grid-cols-2.lg\:grid-cols-4 > div) {
+    min-height: 72px;
+    padding: 9px;
+    gap: 8px;
+  }
+  .shell :global(.grid.grid-cols-2.lg\:grid-cols-4 > div p:first-of-type) {
+    /* T156 : min 15px — « 1 240,50 € » tient sur 1-2 lignes sur téléphones étroits
+       (test 320px), « anywhere » reste le filet anti-débordement. */
+    font-size: clamp(0.9375rem, 4vw, 1.2rem);
+    overflow-wrap: anywhere;
+  }
+}
+/* T146 : champs de formulaire plus hauts (42px) */
+.shell :global(input),
+.shell :global(select),
+.shell :global(textarea) { min-height: 42px; }
+/* T148 : 46px → 42px — avec plus, la liste du menu déborde et « Paramètres » (dernier item)
+   se fait trancher par la limite de défilement de la nav (capture Hikmati 14.34). */
+.shell :global(aside nav button) { min-height: 42px; }
+/* T149 : bloc logo resserré (28/24 → 24/20) — marge de sécurité pour « Paramètres ». */
+.shell :global(aside > div:first-child) {
+  padding-top: 24px;
+  padding-bottom: 20px;
+}
+
+
+/* T159 : hiérarchie et lisibilité renforcées des indicateurs du tableau de bord.
+   Styles limités aux deux grilles KPI ; aucune règle métier ou structure de données modifiée.
+   T203 : valeurs alignées sur la compaction demandée par Hikmati. */
+.shell :global(.dashboard-activity-grid > div) {
+  min-height: 78px;
+  padding: 12px;
+  border-radius: 16px;
+  border-color: #e8e2d5;
+  box-shadow: 0 6px 20px rgba(23, 55, 39, .055);
+}
+.shell :global(.dashboard-payment-grid > .dashboard-payment-card) {
+  min-height: 78px;
+  padding: 12px;
+  border-radius: 16px;
+  gap: 10px;
+  box-shadow: 0 6px 20px rgba(23, 55, 39, .045);
+}
+.shell :global(.dashboard-payment-card p:first-of-type) {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.shell :global(.dashboard-payment-card p:nth-of-type(2)) {
+  line-height: 1.35;
+}
+@media (max-width: 767px) {
+  .shell :global(.dashboard-activity-grid > div) {
+    min-height: 92px;
+    padding: 12px;
+  }
+  .shell :global(.dashboard-payment-grid > .dashboard-payment-card) {
+    min-height: 104px;
+    padding: 12px;
+    gap: 9px;
+  }
+}
+
+
+/* T159 : graphique hebdomadaire sobre, alimenté par les volumes réels de dépôts. */
+.shell :global(.dashboard-weekly-chart) {
+  border-color: #e8e2d5;
+  background: linear-gradient(180deg, #fff 0%, #fffefa 100%);
+}
+.shell :global(.dashboard-weekly-bar) {
+  background: linear-gradient(180deg, #d9b765 0%, #b88d36 100%);
+  box-shadow: 0 2px 6px rgba(184, 141, 54, .16);
+  transition: height .25s ease;
+}
+@media (max-width: 380px) {
+  .shell :global(.dashboard-weekly-chart) { padding: 12px; }
+  .shell :global(.dashboard-weekly-chart .grid) { gap: 5px; }
+  .shell :global(.dashboard-weekly-chart .grid > div > span:last-child) { font-size: 9px; }
+}
