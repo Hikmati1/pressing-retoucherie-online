@@ -388,18 +388,55 @@ export default function Home() {
             <p className="text-[13px] sm:text-sm text-[#FAF7F0]/90 mt-1.5">{t('Qualité · Proximité · élégance')}</p>
           </div>
           <div className="text-sm text-neutral-200 space-y-1">
-            <p className="font-bold text-white mb-2">{t('📍 Nous trouver')}</p>
-            <a href="https://www.google.com/maps/place/Assib+Retoucherie+et+Pressing" target="_blank" rel="noopener noreferrer" className="block text-[#C9A24B] hover:text-[#FAF7F0] underline decoration-[#C9A24B]/40">🗺️ 243 rue de La Croix-Nivert<br />75015 Paris</a>
+            <p className="font-bold text-white mb-2 flex items-center gap-2">
+  <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0" fill="none" stroke="#C9A24B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 22s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12Z" />
+    <circle cx="12" cy="10" r="2.5" />
+  </svg>
+  {t('Nous trouver')}
+</p>
+            <a href="https://www.google.com/maps/place/Assib+Retoucherie+et+Pressing" target="_blank" rel="noopener noreferrer" className="block text-[#C9A24B] hover:text-[#FAF7F0] underline decoration-[#C9A24B]/40 flex items-start gap-2">
+  <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="#C9A24B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 21V7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v12" />
+    <path d="M9 10v11M15 10v11M3 21h18" />
+  </svg>
+  <span>243 rue de La Croix-Nivert<br />75015 Paris</span>
+</a>
             <div className="mt-3 pt-3 border-t border-white/10 text-xs text-neutral-300 space-y-0.5">
-              <p>{t('🚇 Métro 12 — Porte de Versailles')}</p>
-              <p>🚌 Bus 62 · 80 · 38</p>
+              <p className="flex items-center gap-2">
+  <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" fill="none" stroke="#C9A24B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="4" y="3" width="16" height="14" rx="3" />
+    <path d="M4 11h16M8 21v-4M16 21v-4M9 17h6" />
+    <circle cx="8" cy="13" r="1" fill="#C9A24B" />
+    <circle cx="16" cy="13" r="1" fill="#C9A24B" />
+  </svg>
+  {t('Métro 12 — Porte de Versailles')}
+</p>
+              <p className="flex items-center gap-2">
+  <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" fill="none" stroke="#C9A24B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1v2h-2v-2H9v2H7v-2H6a2 2 0 0 1-2-2V6Z" />
+    <path d="M4 10h16M8 14h.01M16 14h.01" />
+  </svg>
+  Bus 62 · 80 · 38
+</p>
             </div>
           </div>
           <div className="text-sm text-neutral-200 space-y-1">
-            <p className="font-bold text-white mb-2">{t('📞 Nous appeler')}</p>
+            <p className="font-bold text-white mb-2 flex items-center gap-2">
+  <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0" fill="none" stroke="#C9A24B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />
+  </svg>
+  {t('Nous appeler')}
+</p>
             <p><a href="tel:+33634609420" className="text-[#C9A24B] font-bold text-base hover:text-[#FAF7F0]">06 34 60 94 20</a></p>
             <p><a href="tel:+33982358229" className="text-[#C9A24B] font-bold text-base hover:text-[#FAF7F0]">09 82 35 82 29</a></p>
-            <p><a href="mailto:aseeb007@hotmail.com" className="text-[#C9A24B] font-bold text-sm hover:text-[#FAF7F0]">✉️ aseeb007@hotmail.com</a></p>
+            <a href="mailto:aseeb007@hotmail.com" className="text-[#C9A24B] font-bold text-sm hover:text-[#FAF7F0] flex items-center gap-2">
+  <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" fill="none" stroke="#C9A24B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="m3 7 9 6 9-6" />
+  </svg>
+  aseeb007@hotmail.com
+</a>
             {langue === 'en' ? (
               <p className="text-xs mt-2">Mon–Tue 8:30am–6:30pm · Wed 9am–6:30pm<br />Thu 8:30am–6:30pm · Fri 9am–6:30pm<br />Sat 9:30am–6:30pm · Sun closed</p>
             ) : (
@@ -420,7 +457,14 @@ export default function Home() {
                   </span>
                 </span>
               </div>
-              <p className="text-[11px] text-neutral-300 mt-1.5">{t('💳 Espèces acceptées')}</p>
+              <p className="text-[11px] text-neutral-300 mt-1.5 flex items-center gap-1.5">
+  <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0" fill="none" stroke="#C9A24B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="2" y="6" width="20" height="12" rx="2" />
+    <circle cx="12" cy="12" r="2.5" />
+    <path d="M6 12h.01M18 12h.01" />
+  </svg>
+  {t('Espèces acceptées')}
+</p>
             </div>
           </div>
           <div className="rounded-2xl overflow-hidden shadow-lg sm:col-span-3 border border-[#C9A24B]/30">
